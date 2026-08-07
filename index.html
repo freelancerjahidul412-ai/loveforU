@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahidul ❤️ Ayaat</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Georgia,serif;
+    color:white;
+    background:
+        radial-gradient(circle at 50% 20%,#5b064f 0%,transparent 35%),
+        radial-gradient(circle at 20% 80%,#32004b 0%,transparent 35%),
+        linear-gradient(135deg,#09000f,#1c001f,#08000e);
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart{
+    position:fixed;
+    bottom:-40px;
+    pointer-events:none;
+    z-index:1;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+    15%{opacity:1;}
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:
+        radial-gradient(circle,#5d0753,#160018 60%,#050007);
+    transition:1s;
+}
+
+.introTitle{
+    font-size:clamp(40px,8vw,80px);
+    font-style:italic;
+    color:#ff69b4;
+    text-shadow:
+        0 0 10px #ff1493,
+        0 0 30px #ff1493,
+        0 0 60px #9d00ff;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.introText{
+    font-size:20px;
+    color:#ffd9ed;
+    margin-bottom:35px;
+}
+
+.openBtn{
+    padding:18px 38px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    color:white;
+    background:linear-gradient(135deg,#ff238c,#a600ff);
+    box-shadow:
+        0 0 20px #ff238c,
+        0 0 50px rgba(255,0,150,.5);
+    animation:pulseBtn 1.5s infinite;
+}
+
+@keyframes pulseBtn{
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+/* Envelope */
+
+.envelope{
+    width:250px;
+    height:170px;
+    background:linear-gradient(135deg,#ffb5d8,#ff4c9c);
+    border-radius:8px;
+    position:relative;
+    margin-bottom:25px;
+    box-shadow:0 0 40px #ff3c9b;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-top:95px solid #ffd5e9;
+    transform-origin:top;
+}
+
+.envelope span{
+    position:absolute;
+    left:50%;
+    top:70px;
+    transform:translateX(-50%);
+    font-size:45px;
+    z-index:2;
+}
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+#main{
+    display:none;
+    min-height:100vh;
+    position:relative;
+    z-index:5;
+    padding:50px 15px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.header h1{
+    font-size:clamp(40px,8vw,75px);
+    font-style:italic;
+    color:#ff73ba;
+    text-shadow:
+        0 0 15px #ff1493,
+        0 0 40px #ff1493;
+}
+
+.header p{
+    font-size:20px;
+    margin-top:12px;
+    color:#ffd8ed;
+}
+
+/* =========================
+   PROPOSAL CARD
+========================= */
+
+.card{
+    width:min(900px,95%);
+    margin:auto;
+    padding:50px 30px;
+    text-align:center;
+
+    background:rgba(35,0,37,.65);
+    border:2px solid #ff4fa9;
+    border-radius:30px;
+
+    box-shadow:
+        0 0 20px #ff1493,
+        inset 0 0 30px rgba(255,0,150,.1);
+
+    backdrop-filter:blur(15px);
+}
+
+.card h2{
+    font-size:clamp(30px,6vw,50px);
+    color:#ff80c1;
+    margin-bottom:25px;
+    text-shadow:0 0 20px #ff1493;
+}
+
+.message{
+    max-width:680px;
+    margin:auto;
+    font-size:19px;
+    line-height:2;
+    color:#fff1f8;
+}
+
+.highlight{
+    display:block;
+    margin:25px 0;
+    font-size:23px;
+    color:#ff72b7;
+    font-weight:bold;
+    text-shadow:0 0 15px #ff1493;
+}
+
+.signature{
+    margin-top:25px;
+    font-size:22px;
+    color:#ffd96e;
+    font-style:italic;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:40px;
+}
+
+.option{
+    min-width:145px;
+    padding:16px 20px;
+    border:none;
+    border-radius:18px;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.option:hover{
+    transform:translateY(-7px) scale(1.04);
+}
+
+.yes{
+    background:linear-gradient(135deg,#ff176f,#ff5cac);
+    box-shadow:0 0 20px #ff176f;
+}
+
+.think{
+    background:linear-gradient(135deg,#731cff,#b66cff);
+    box-shadow:0 0 20px #8d43ff;
+}
+
+.chance{
+    background:linear-gradient(135deg,#1458cf,#508cff);
+    box-shadow:0 0 20px #2970ff;
+}
+
+.talk{
+    background:linear-gradient(135deg,#ff641f,#ff9b35);
+    box-shadow:0 0 20px #ff741f;
+}
+
+.surprise{
+    background:linear-gradient(135deg,#e90072,#ff4fa9);
+    box-shadow:0 0 20px #ff1493;
+}
+
+/* =========================
+   RESPONSE
+========================= */
+
+#response{
+    display:none;
+    margin-top:35px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    animation:fadeIn .7s;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+#response h3{
+    font-size:30px;
+    color:#ff85c4;
+    margin-bottom:15px;
+}
+
+#response p{
+    line-height:1.8;
+    font-size:17px;
+}
+
+/* =========================
+   YES SCREEN
+========================= */
+
+#yesScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(8,0,15,.96);
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+}
+
+#yesScreen h1{
+    font-size:clamp(45px,10vw,90px);
+    color:#ff75ba;
+    text-shadow:
+        0 0 15px #ff1493,
+        0 0 40px #ff1493,
+        0 0 80px #9d00ff;
+}
+
+#yesScreen p{
+    margin-top:20px;
+    font-size:22px;
+    color:#ffe3f1;
+}
+
+.bigHeart{
+    font-size:100px;
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+/* =========================
+   FIREWORK
+========================= */
+
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#fff;
+    z-index:300;
+    animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:
+            translate(
+                calc((var(--x) - .5) * 500px),
+                calc((var(--y) - .5) * 500px)
+            )
+            scale(.2);
+        opacity:0;
+    }
+}
+
+@media(max-width:600px){
+
+    #main{
+        padding:30px 10px;
+    }
+
+    .card{
+        padding:35px 18px;
+    }
+
+    .message{
+        font-size:16px;
+    }
+
+    .highlight{
+        font-size:19px;
+    }
+
+    .option{
+        width:100%;
+    }
+
+    .envelope{
+        width:220px;
+        height:150px;
+    }
+
+    .envelope:before{
+        border-left-width:110px;
+        border-right-width:110px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     OPENING SCREEN
+========================= -->
+
+<section id="intro">
+
+    <div class="introTitle">
+        Jahidul ❤️ Ayaat
+    </div>
+
+    <div class="envelope">
+        <span>💌</span>
+    </div>
+
+    <div class="introText">
+        Something special is waiting for you...
+    </div>
+
+    <button class="openBtn" onclick="openLetter()">
+        Tap to Open 💌
+    </button>
+
+</section>
+
+
+
+<!-- =========================
+     MAIN PAGE
+========================= -->
+
+<main id="main">
+
+    <div class="header">
+
+        <h1>
+            Jahidul ❤️ Ayaat
+        </h1>
+
+        <p>
+            ✨ Something Special For You ✨
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Hey Ayaat ❤️
+        </h2>
+
+        <div class="message">
+
+            I don't know exactly when it happened,
+            but somehow you became a very special person to me.
+
+            <br><br>
+
+            Every time I think about you,
+            I find myself smiling for no reason.
+
+            <br><br>
+
+            And today, I finally decided to say
+            what my heart has been keeping secret.
+
+            <span class="highlight">
+                Ayaat, will you be the special person in my life? ❤️
+            </span>
+
+        </div>
+
+        <div class="signature">
+            — From Jahidul ❤️
+        </div>
+
+
+        <div class="buttons">
+
+            <button class="option yes" onclick="sayYes()">
+                ❤️ Yes, I will
+            </button>
+
+            <button class="option think" onclick="think()">
+                💭 Think About It
+            </button>
+
+            <button class="option chance" onclick="chance()">
+                🥹 Give Me A Chance
+            </button>
+
+            <button class="option talk" onclick="talk()">
+                💬 Let's Talk
+            </button>
+
+            <button class="option surprise" onclick="surprise()">
+                🎁 A Surprise For You
+            </button>
+
+        </div>
+
+
+        <div id="response">
+
+            <h3 id="responseTitle"></h3>
+
+            <p id="responseText"></p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================
+     YES SCREEN
+========================= -->
+
+<section id="yesScreen">
+
+    <div class="bigHeart">
+        💖
+    </div>
+
+    <h1>
+        She Said YES! 🥹❤️
+    </h1>
+
+    <p>
+        Ayaat, you just made Jahidul the happiest person. ❤️
+        <br><br>
+        Maybe this is the beginning of something beautiful...
+        <br><br>
+        <b>Jahidul ❤️ Ayaat</b>
+    </p>
+
+</section>
+
+
+
+<script>
+
+/* =========================
+   OPEN LETTER
+========================= */
+
+function openLetter(){
+
+    const intro=document.getElementById("intro");
+    const main=document.getElementById("main");
+
+    intro.style.opacity="0";
+
+    setTimeout(()=>{
+
+        intro.style.display="none";
+        main.style.display="block";
+
+    },900);
+
+}
+
+
+/* =========================
+   RESPONSE FUNCTION
+========================= */
+
+function showResponse(title,text){
+
+    document.getElementById("response").style.display="block";
+
+    document.getElementById("responseTitle").innerHTML=title;
+
+    document.getElementById("responseText").innerHTML=text;
+
+}
+
+
+/* =========================
+   THINK
+========================= */
+
+function think(){
+
+    showResponse(
+        "Take Your Time 💭",
+        `
+        You don't have to answer immediately, Ayaat. 🌸
+        <br><br>
+        Take your time and listen to your heart.
+        <br><br>
+        Just know that Jahidul genuinely cares about you. ❤️
+        `
+    );
+
+}
+
+
+/* =========================
+   CHANCE
+========================= */
+
+function chance(){
+
+    showResponse(
+        "Just One Chance? 🥹",
+        `
+        I don't promise that everything will always be perfect.
+        <br><br>
+        But I promise I'll always try to make you smile,
+        respect you, and be there for you.
+        <br><br>
+        Give Jahidul a little chance? 💗
+        `
+    );
+
+}
+
+
+/* =========================
+   TALK
+========================= */
+
+function talk(){
+
+    showResponse(
+        "Let's Talk 💬❤️",
+        `
+        No pressure.
+        <br><br>
+        No awkwardness.
+        <br><br>
+        Just you and me,
+        talking about whatever is in our hearts.
+        <br><br>
+        I'm listening... 🥰
+        `
+    );
+
+}
+
+
+/* =========================
+   SURPRISE
+========================= */
+
+function surprise(){
+
+    showResponse(
+        "Surprise! 🎁❤️",
+        `
+        You were probably expecting something...
+        <br><br>
+        But the real surprise is:
+        <br><br>
+        <strong style="color:#ff78ba;font-size:23px;">
+        YOU ARE SPECIAL TO ME. 💖
+        </strong>
+        <br><br>
+        — Jahidul 🌹
+        `
+    );
+
+    for(let i=0;i<20;i++){
+        setTimeout(createHeart,i*80);
+    }
+
+}
+
+
+/* =========================
+   YES
+========================= */
+
+function sayYes(){
+
+    document.getElementById("yesScreen").style.display="flex";
+
+    /* lots of hearts */
+    for(let i=0;i<80;i++){
+
+        setTimeout(createHeart,i*35);
+
+    }
+
+    /* fireworks */
+    for(let i=0;i<30;i++){
+
+        setTimeout(createFirework,i*120);
+
+    }
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    const icons=[
+        "❤️",
+        "💗",
+        "💖",
+        "💕",
+        "💘",
+        "💝",
+        "🌹",
+        "✨"
+    ];
+
+    heart.innerHTML=
+        icons[Math.floor(Math.random()*icons.length)];
+
+    heart.style.left=
+        Math.random()*100+"vw";
+
+    heart.style.fontSize=
+        (15+Math.random()*30)+"px";
+
+    heart.style.animationDuration=
+        (3+Math.random()*5)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+}
+
+
+/* =========================
+   FIREWORKS
+========================= */
+
+function createFirework(){
+
+    const firework=document.createElement("div");
+
+    firework.className="firework";
+
+    firework.style.left=
+        (20+Math.random()*60)+"vw";
+
+    firework.style.top=
+        (20+Math.random()*50)+"vh";
+
+    firework.style.setProperty(
+        "--x",
+        Math.random()
+    );
+
+    firework.style.setProperty(
+        "--y",
+        Math.random()
+    );
+
+    document.body.appendChild(firework);
+
+    setTimeout(()=>{
+        firework.remove();
+    },1300);
+
+}
+
+
+/* =========================
+   CONTINUOUS HEARTS
+========================= */
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
